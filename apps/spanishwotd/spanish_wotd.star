@@ -14,6 +14,7 @@ load("render.star", "render")
 CACHE_KEY = "wotd"
 CACHE_LLAVE = "pdd"
 CACHE_TTL = 3600  # 1 hour
+MAX_AGE = 60 * 60 24 # 1 day, after which new data should be available
 SPANISH_DICT_WOTD_URL = "https://www.spanishdict.com/wordoftheday"
 
 def render_error():
@@ -74,6 +75,7 @@ def main():
         cache.set(CACHE_KEY, json.encode(wotd_dict), CACHE_TTL)
 
     return render.Root(
+        max_age=MAX_AGE,
         child = render.Column(
             children = [
                 render.Marquee(
